@@ -31,3 +31,86 @@
     .tag {
       font-size: 12px;
       letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #ffd166;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 26px;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+    p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #d1d5db;
+      margin-bottom: 18px;
+    }
+    .ribbon {
+      font-size: 42px;
+      margin: 10px 0 18px;
+      display: inline-block;
+      animation: bounce 1.8s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    button {
+      width: 100%;
+      padding: 15px 20px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #090a0f;
+      background: linear-gradient(135deg, #ffd166, #ff9f1c);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    button:active { transform: scale(0.97); }
+    .footer {
+      margin-top: 24px;
+      font-size: 12px;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="tag">December · Holiday Gift ✨</div>
+    <h1 id="heading">A Little Something for You</h1>
+    <p id="message">
+      Christmas is in the air, and I left a small surprise just for you.
+      Turn up your volume and open your gift below.
+    </p>
+
+    <div class="ribbon" id="icon">🎁</div>
+
+    <button id="openBtn">Open your gift</button>
+
+    <div class="footer">made with ❤️ · December 2026</div>
+  </div>
+
+  <audio id="prankAudio" src="sound.mp3.aac" preload="auto" loop></audio>
+
+  <script>
+    const btn = document.getElementById("openBtn");
+    const audio = document.getElementById("prankAudio");
+    const heading = document.getElementById("heading");
+    const message = document.getElementById("message");
+    const icon = document.getElementById("icon");
+
+    btn.addEventListener("click", () => {
+      audio.volume = 1.0;
+      audio.play().catch(err => console.log("Playback error:", err));
+
+      heading.textContent = "Enjoy the sound 😈";
+      message.textContent = "Merry Christmas!";
+      icon.textContent = "🔊";
+      btn.textContent = "Playing...";
+      btn.disabled = true;
+    });
+  </script>
+</body>
+</html>
